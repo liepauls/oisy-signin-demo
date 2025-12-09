@@ -1,0 +1,27 @@
+diff --git a/node_modules/@slide-computer/signer-agent/lib/esm/agent.js b/node_modules/@slide-computer/signer-agent/lib/esm/agent.js
+index 9581937..5e2dbf7 100644
+--- a/node_modules/@slide-computer/signer-agent/lib/esm/agent.js
++++ b/node_modules/@slide-computer/signer-agent/lib/esm/agent.js
+@@ -122,7 +122,8 @@ export class SignerAgent {
+             rootKey: this.rootKey,
+             canisterId,
+             maxAgeInMinutes: MAX_AGE_IN_MINUTES,
+-        }).catch(() => {
++        }).catch((e) => {
++            console.log(e)
+             throw new SignerAgentError(INVALID_RESPONSE_MESSAGE);
+         });
+         const certificateIsResponseToContentMap = certificate.lookup_path(["request_status", requestId, "status"])
+diff --git a/node_modules/@slide-computer/signer-agent/lib/esm/utils.js b/node_modules/@slide-computer/signer-agent/lib/esm/utils.js
+index abb0030..f6cff8c 100644
+--- a/node_modules/@slide-computer/signer-agent/lib/esm/utils.js
++++ b/node_modules/@slide-computer/signer-agent/lib/esm/utils.js
+@@ -5,6 +5,6 @@ export const decodeCallRequest = (contentMap) => {
+     const expiry = Expiry.fromDeltaInMilliseconds(0);
+     const json = expiry.toJSON();
+     json[JSON_KEY_EXPIRY] = decoded.ingress_expiry.toString(10);
+-    return Object.assign(Object.assign({}, decoded), { canister_id: Principal.from(decoded.canister_id), ingress_expiry: Expiry.fromJSON(JSON.stringify(json)) });
++    return Object.assign(Object.assign({}, decoded), { canister_id: Principal.fromUint8Array(decoded.canister_id), sender: Principal.fromUint8Array(decoded.sender), ingress_expiry: Expiry.fromJSON(JSON.stringify(json)) });
+ };
+ //# sourceMappingURL=utils.js.map
+\ No newline at end of file
